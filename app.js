@@ -1,36 +1,27 @@
 'use strict';
-document.documentElement.classList.remove('no-js');
-const menuButton = document.querySelector('.menu-button');
-const navigation = document.querySelector('#navigation');
-menuButton.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') !== 'true';
-  menuButton.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('is-open', open);
-});
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  menuButton.setAttribute('aria-expanded', 'false');
-  navigation.classList.remove('is-open');
-}));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-    menuButton.setAttribute('aria-expanded', 'false');
-    navigation.classList.remove('is-open');
-    menuButton.focus();
+(function () {
+  const records = [
+    {id:'R1', recordedOn:'2026-01-02', eventOn:'2026-01-01', label:'opening log'},
+    {id:'R2', recordedOn:'2026-01-08', eventOn:'2025-12-30', label:'correction'}
+  ];
+  const newest = list => list.slice().sort((a,b) => b.recordedOn.localeCompare(a.recordedOn))[0] || null;
+  const byDate = (list, cutoff) => newest(list.filter(r => r.recordedOn <= cutoff));
+  if (typeof module !== 'undefined') module.exports = { records, newest, byDate };
+  if (typeof document === 'undefined') return;
+  const $ = id => document.getElementById(id);
+  const pretty = date => new Intl.DateTimeFormat('en-US', {month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
+  function render(cutoff) {
+    const raw = newest(records), eligible = byDate(records, cutoff);
+    $('new-answer').textContent = pretty(raw.eventOn);
+    $('new-note').textContent = raw.label + ' ' + raw.id + (raw.recordedOn > cutoff ? ' · Not yet in the record at the selected date.' : ' · Available by the selected date.');
+    $('known-answer').textContent = eligible ? pretty(eligible.eventOn) : 'Not enough evidence';
+    $('known-note').textContent = eligible ? eligible.label + ' ' + eligible.id + ' · Recorded ' + pretty(eligible.recordedOn) + '.' : 'Neither record had been created yet. The rule abstains.';
+    records.forEach(r => { $(r.id.toLowerCase()).textContent = r.id + (r.recordedOn <= cutoff ? ' · In scope' : ' · Not yet recorded'); });
+    $('lesson').textContent = !eligible ? 'Before the first record, an answer would be a guess.' : eligible.id !== raw.id ? 'The newest correction can be true today and still be the wrong evidence for a question about January 4.' : 'Both rules now agree. The earlier opening date is supported by a later correction.';
   }
-});
-const filters = [...document.querySelectorAll('[data-filter]')];
-const inventions = [...document.querySelectorAll('.invention')];
-filters.forEach(button => button.addEventListener('click', () => {
-  const group = button.dataset.filter;
-  filters.forEach(item => {
-    const selected = item === button;
-    item.classList.toggle('active', selected);
-    item.setAttribute('aria-pressed', String(selected));
+  $('lab-controls').hidden = false; $('results').hidden = false;
+  $('lab-controls').addEventListener('change',event => {
+    if (event.target.name === 'cutoff') render(event.target.value);
   });
-  let count = 0;
-  inventions.forEach(item => {
-    item.hidden = group !== 'all' && item.dataset.group !== group;
-    if (!item.hidden) count += 1;
-  });
-  document.querySelector('#filter-status').textContent = `Showing ${count} research ${count === 1 ? 'area' : 'areas'}.`;
-}));
+  render(document.querySelector('input[name="cutoff"]:checked').value);
+})();

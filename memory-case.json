@@ -1,0 +1,15 @@
+{
+  "title": "North Library opening",
+  "synthetic": true,
+  "question": "When did the fictional North Library first open?",
+  "records": [
+    {"id":"R1","recordedOn":"2026-01-02","eventOn":"2026-01-01","kind":"opening log"},
+    {"id":"R2","recordedOn":"2026-01-08","eventOn":"2025-12-30","kind":"correction","corrects":"R1"}
+  ],
+  "expectedAsOf":[
+    {"cutoff":"2026-01-01","answer":null,"source":null},
+    {"cutoff":"2026-01-04","answer":"2026-01-01","source":"R1"},
+    {"cutoff":"2026-01-08","answer":"2025-12-30","source":"R2"}
+  ],
+  "limit":"This fictional case compares two deterministic date rules, not model reasoning, source credibility or permissions."
+}
