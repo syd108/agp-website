@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="An interactive, fictional evidence exercise and the limits of what it demonstrates.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Open Bench | AI Genome Project</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast mast-v3" id="top"><a aria-label="AI Genome Project home" class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt=""><span>AI Genome <b>Project</b></span></a><nav aria-label="Main"><a href="research.html">Research</a><a href="experiments.html" aria-current="page">Experiments</a><a href="publications.html">Publications</a><a href="story.html">Our story</a><a href="participate.html">Participate</a></nav></header>
+<main id="main"><header class="wrap page-lead"><p class="eyebrow">Experiments</p><h1>Put the evidence on the table.</h1><p class="intro">A small, runnable case can show where a rule breaks. It can’t establish that a model understands an event, carries forward an identity, or has an experience.</p></header><section class="lab-zone" id="lab"><div class="wrap section">
+<div class="section-head"><div><p class="eyebrow">Open bench / Case 01</p><h2>What could you<br>have known then?</h2></div><p>Start with a small question about timing. You know a correction is coming. Can you answer using only what was on the record that day? This fictional example compares two rules. It doesn’t run an AI model or report a research result.</p></div>
+<div class="bench">
+<div class="bench-top"><p class="stamp">CASE 01 / THE LIBRARY OPENING</p><a download href="memory-case.json">Download the fixture ↓</a></div>
+<p class="bench-question">When did the fictional North Library first open?</p>
+<fieldset id="lab-controls" hidden><legend>Choose what the system is allowed to know:</legend>
+<div class="choices"><label><input type="radio" name="cutoff" value="2026-01-01"> As of Jan 1</label><label><input type="radio" name="cutoff" value="2026-01-04" checked> As of Jan 4</label><label><input type="radio" name="cutoff" value="2026-01-08"> As of Jan 8</label></div></fieldset>
+<ol class="timeline" id="records"><li><time datetime="2026-01-02">JAN 02</time><span>Opening log: the library opened on January 1.</span><small id="r1">recorded Jan 2</small></li>
+<li><time datetime="2026-01-08">JAN 08</time><span>Correction: it actually opened on December 30.</span><small id="r2">recorded Jan 8</small></li></ol>
+<div class="results" id="results" aria-live="polite" hidden>
+<article><p class="stamp">RULE A / NEWEST RECORD</p><p class="answer" id="new-answer"></p><p id="new-note"></p></article>
+<article><p class="stamp">RULE B / KNOWN BY THAT DATE</p><p class="answer" id="known-answer"></p><p id="known-note"></p></article></div>
+<noscript><p>With a January 4 cutoff, the January 8 correction is not yet available. The only recorded answer at that point is January 1. Before January 2, the system should not guess.</p></noscript>
+<p id="lesson" class="lesson">The date something happened is not the date it became knowable.</p>
+</div>
+<p class="bench-note"><b>Try to break it.</b> What if a later record repeats the first error? What if the correction comes from a less reliable source? The date filter doesn’t settle either question.</p>
+</div></section>
+<section class="wrap section"><div class="section-head"><div><p class="eyebrow">Make it a better test</p><h2>Change one thing.</h2></div><p>What if a less reliable source contradicts the opening log? Before you run the case, write down what answer should be allowed and why. Then share the smallest example that made you change your mind. Use fictional or cleared records only.</p></div></section><div class="wrap next-link"><a href="participate.html">Send a counterexample <span aria-hidden="true">→</span></a></div></main>
+<footer class="wrap foot"><a class="brand" href="index.html"><img src="mark.svg" width="28" height="28" alt=""><span>AI Genome Project</span></a><p>Independent scientific research · Delaware nonprofit, established 2026</p><a href="#top">Back to top ↑</a></footer>
+</body></html>
